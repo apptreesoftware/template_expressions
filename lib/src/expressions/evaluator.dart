@@ -1,4 +1,4 @@
-library expressions.evaluator;
+library;
 
 import 'package:json_class/json_class.dart';
 import 'package:logging/logging.dart';
@@ -17,7 +17,6 @@ export 'functions/codex_functions.dart';
 export 'functions/crypto_functions.dart';
 export 'functions/date_time_functions.dart';
 export 'functions/duration_functions.dart';
-export 'functions/encrypt_functions.dart';
 export 'functions/future_functions.dart';
 export 'functions/json_path_functions.dart';
 export 'functions/random_functions.dart';
@@ -73,7 +72,6 @@ class ExpressionEvaluator {
     ...CryptoFunctions.functions,
     ...DateTimeFunctions.functions,
     ...DurationFunctions.functions,
-    ...EncryptFunctions.functions,
     ...FutureFunctions.functions,
     ...JsonPathFunctions.functions,
     ...RandomFunctions.functions,
@@ -93,7 +91,6 @@ class ExpressionEvaluator {
     _delegate.forEach((key, value) => ctx.putIfAbsent(key, () => value));
     if (expression is Literal) {
       result = evalLiteral(expression, ctx);
-
     } else if (expression is Variable) {
       result = evalVariable(expression, ctx);
     } else if (expression is ThisExpression) {
