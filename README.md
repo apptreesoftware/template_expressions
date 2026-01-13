@@ -28,9 +28,6 @@
     - [Constructors](#constructors-2)
     - [Global Functions](#global-functions-1)
     - [Member Functions](#member-functions-3)
-  - [Encrypt](#encrypt)
-    - [Example](#example-2)
-    - [Member Functions](#member-functions-4)
   - [Iterable](#iterable)
     - [Member Functions](#member-functions-5)
     - [List](#list)
@@ -294,41 +291,6 @@ DateFormat(List<int> daysHoursMinutesSecondsMilliseconds)
 
 ---
 
-
-### Encrypt
-
-The [Encrypt](https://pub.dev/packages/encrypt) functions exist for `AES` and `RSA` cryptography functions.
-
-#### Example
-
-```dart
-AES().key(key).encrypt(plainText)
-AES().key(key).decrypt(encrypted)
-
-RSA().publicKey(publicKey).encrypt(data).toBase64()
-RSA().privateKey(privateKey).decrypt(data)
-
-RSA().privateKey(privateKey).sign(data).toBase64()
-RSA().publicKey(publicKey).verify(data, signature)
-```
-
-#### Member Functions
-
-| Class | Function     | Param(s) | Returns | Description |
-|-------|--------------|----------|---------|-------------|
-| `AES` | `key`        | (`String` \| `Uint8List` \| `List<int>` \| `SecureRandom`: key) | `AES` | Sets the secret key on the AES object.  If the input is a String, it must be base64 encoded.
-| `AES` | `iv`         | (`String` \| `Uint8List` \| `List<int>` \| `IV`: iv) | `AES` | Sets the IV on the AES object (should only be used for testing, for production code always use a generated IV and never a common one).  If the input is a String, it must be base64 encoded.
-| `AES` | `decrypt`    | (`String`: encrypted) | `List<int>` | Decrypts the value.  Either the IV must be prior to calling this or it must be passed in base64 encoded at the start of the string followed by a colon and then the encrypted string.  The encrypted string must also be base64 encoded
-| `AES` | `encrypt`    | (`String` \| `Uint8List` \| `List<int>`: unencrypted) | `String` | Encrypts the passed in value, prepends the base64 encoded IV + `:` and returns the base64 encoded encrypted value.
-| `RSA` | `publicKey`  | (`String` \| `RSAPublicKey`: publicKey) | `RSA` | Accepts a String encoded PEM file or a public key object and sets it on the RSA object.
-| `RSA` | `privateKey` | (`String` \| `RSAPrivateKey`: privateKey) | `RSA` | Accepts a String encoded PEM file or a private key object and sets it on the RSA object.
-| `RSA` | `decrypt`    | (`String` | `List<int>`: encrypted) | Decrypts the value.  This works by reversing the values from the `RSA.encrypt`.
-| `RSA` | `encrypt`    | (`String` \| `Uint8List` \| `List<int>`: unencrypted) | `String` | This is a multi-step process.  Either an AES object must have already been passed in, or a new one with a random key and random IV will be created.  The key from the AES object will be encrypted using the RSA Public Key, base64 encoded, and added to the resulting key.  Next the result from encrypting the value using AES will be appended to the returned string.  The resulting string is: `${rsaEncryptedAesKey}:${aesIV}:${aesEncryptedValue}`.
-| `RSA` | `sign`       | `String` \| `Uint8List` \| `List<int>` | `List<int>` |  Signs the given message and returns the bytes list.
-| `RSA` | `verify`     | (`String` \| `Uint8List` \| `List<int>`: message, <br />`String` \| `Uint8List` \| `List<int>`: signature) | `List<int>` |  Signs the given message and returns the bytes list.
-
----
-
 ### Iterable
 
 Several member functions from the [Iterable](https://api.flutter.dev/flutter/dart-core/Iterable-class.html) class are supported.
@@ -373,6 +335,7 @@ Additionally, if the list is a `List<int>` or a `Uint8List` then there are addit
 | Function | Description | Example |
 |----------|-------------|---------|
 | toBase64 | Base64 encodes the byte array | `${list.toBase64()}` |
+| toBase64Url | URL-safe Base64 encodes the byte array | `${list.toBase64Url()}` |
 | toHex    | Hex encodes the byte array    | `${list.toHex()}` |
 | toString | UTF8 encodes the byte array   | `${list.toString()}` |
 
@@ -415,7 +378,6 @@ The [JsonPathMatch](https://pub.dev/documentation/json_path/latest/json_path/Jso
 
 | Function | Example |
 |----------|---------|
-| [parent](https://pub.dev/documentation/json_path/latest/json_path/JsonPathMatch/parent.html) | `${JsonPath('$.person.firstName').read(obj).first.parent.value}` |
 | [path](https://pub.dev/documentation/json_path/latest/json_path/JsonPathMatch/path.html) | `${JsonPath('$.person.firstName').read(obj).first.path}` |
 | [value](https://pub.dev/documentation/json_path/latest/json_path/JsonPathMatch/value.html) | `${JsonPath('$.person.firstName').read(obj).first.value}` |
 
@@ -429,7 +391,9 @@ The following [Map](https://api.flutter.dev/flutter/dart-core/Map-class.html) me
 
 | Function | Example |
 |----------|---------|
+| [containsKey](https://api.flutter.dev/flutter/dart-core/Map/containsKey.html) | `${map.containsKey('key')}` |
 | [containsValue](https://api.flutter.dev/flutter/dart-core/Map/containsValue.html) | `${map.containsValue('value')}` |
+| [entries](https://api.flutter.dev/flutter/dart-core/Map/entries.html) | `${map.entries.first}` |
 | [keys](https://api.flutter.dev/flutter/dart-core/Map/keys.html) | `${map.keys.first}` |
 | [isEmpty](https://api.flutter.dev/flutter/dart-core/Map/isEmpty.html) | `${map.isEmpty ? 'null' : map.values.first}` |
 | [isNotEmpty](https://api.flutter.dev/flutter/dart-core/Map/isNotEmpty.html) | `${map.isNotEmpty ? map.values.first : 'null'}` |

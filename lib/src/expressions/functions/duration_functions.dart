@@ -49,7 +49,7 @@ class DurationFunctions {
                             '[Duration]: expected [value] to be a Map, a List, a String, or a num but encountered: ${value?.runtimeType}',
                           ),
     'days': (value) => Duration(hours: JsonClass.maybeParseInt(value)! * 24),
-    'hours': (value) => Duration(minutes: JsonClass.maybeParseInt(value)!),
+    'hours': (value) => Duration(hours: JsonClass.maybeParseInt(value)!),
     'milliseconds': (value) =>
         Duration(milliseconds: JsonClass.maybeParseInt(value)!),
     'minutes': (value) => Duration(minutes: JsonClass.maybeParseInt(value)!),
